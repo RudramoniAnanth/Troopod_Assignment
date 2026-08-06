@@ -1,0 +1,501 @@
+{% comment %}
+  Purelane Shop Section - Product Grid
+  Displays products in a 4-column responsive grid with filtering
+{% endcomment %}
+
+{% liquid
+  assign section_heading = section.settings.heading
+  assign section_description = section.settings.description
+  assign collection = section.settings.collection
+  assign products_to_show = section.settings.products_count | default: 8
+%}
+
+<style>
+  .purelane-shop {
+    position: relative;
+    z-index: 2;
+    padding: 34px 0;
+  }
+  
+  .shop-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 18px;
+  }
+  
+  .panel-head {
+    text-align: center;
+    margin-bottom: 26px;
+  }
+  
+  .panel-head .kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(236,230,247,.52);
+    display: block;
+    margin-bottom: 8px;
+  }
+  
+  .panel-head .d2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(30px, 4.6vw, 54px);
+    line-height: 0.94;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.018em;
+    color: #faf7fd;
+    margin: 12px 0;
+  }
+  
+  .panel-head .shop-rule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin: 0 auto;
+    max-width: 240px;
+  }
+  
+  .panel-head .shop-rule i {
+    height: 1px;
+    flex: 1;
+  }
+  
+  .panel-head .shop-rule i:first-child {
+    background: linear-gradient(90deg, transparent, rgba(236,230,247,.44));
+  }
+  
+  .panel-head .shop-rule i:last-child {
+    background: linear-gradient(90deg, rgba(236,230,247,.44), transparent);
+  }
+  
+  .panel-head .shop-rule svg {
+    width: 16px;
+    height: 16px;
+    color: #f0a03c;
+    flex: 0 0 auto;
+  }
+  
+  .shelf {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  @media (min-width: 860px) {
+    .shelf {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  
+  .card {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    transition: 0.4s cubic-bezier(.2,.7,.2,1);
+    background: linear-gradient(158deg, rgba(236,230,247,.15), rgba(75,58,143,.20) 58%, rgba(23,16,43,.28));
+    backdrop-filter: blur(24px) saturate(150%);
+    border: 1px solid rgba(236,230,247,.22);
+    border-radius: 26px;
+    box-shadow: 0 26px 74px rgba(18,12,34,.44), inset 0 1px 0 rgba(255,255,255,.24);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(115deg, rgba(255,255,255,.16), transparent 30%, transparent 72%, rgba(240,160,60,.07));
+  }
+  
+  .card:hover {
+    transform: translateY(-5px);
+  }
+  
+  .card .shot {
+    height: 150px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, rgba(236,230,247,.12), rgba(75,58,143,.2));
+    border: 1px solid rgba(236,230,247,.14);
+  }
+  
+  .card .shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 10px;
+  }
+  
+  .card .pill {
+    position: absolute;
+    top: 9px;
+    left: 9px;
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(23,16,43,.6);
+    border: 1px solid rgba(240,160,60,.32);
+    color: #f0a03c;
+    z-index: 2;
+  }
+  
+  .card .pill.sold-out {
+    background: rgba(23,16,43,.8);
+    border-color: rgba(236,230,247,.32);
+    color: rgba(236,230,247,.74);
+  }
+  
+  .card h4 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #faf7fd;
+    line-height: 1.2;
+    margin-bottom: 7px;
+    min-height: 2.4em;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .card .rate {
+    font-size: 11.5px;
+    color: rgba(236,230,247,.74);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .card .rate b {
+    color: #f0a03c;
+    font-weight: 700;
+  }
+  
+  .card .pr {
+    margin-top: auto;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .card .pr strong {
+    font-family: 'Outfit', sans-serif;
+    font-size: 18px;
+    color: #faf7fd;
+    font-weight: 700;
+  }
+  
+  .card .pr s {
+    font-size: 12px;
+    color: rgba(236,230,247,.52);
+  }
+  
+  .card .pr em {
+    font-style: normal;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #f0a03c;
+  }
+  
+  .card .btn {
+    width: 100%;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .btn-sm {
+    height: 38px;
+    padding: 0 18px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+  }
+  
+  .no-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(75,58,143,.3), rgba(107,85,184,.2));
+  }
+  
+  .no-image-placeholder svg {
+    width: 48px;
+    height: 48px;
+    color: rgba(236,230,247,.4);
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      transition: none;
+    }
+  }
+</style>
+
+<section class="purelane-shop" id="shop" data-section-id="{{ section.id }}">
+  <div class="shop-wrap">
+    <div class="panel-head rv">
+      {% if section.settings.kicker != blank %}
+        <span class="kicker">{{ section.settings.kicker }}</span>
+      {% endif %}
+      
+      {% if section_heading != blank %}
+        <h2 class="d2">{{ section_heading }}</h2>
+      {% endif %}
+      
+      <div class="shop-rule">
+        <i></i>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/>
+          <path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/>
+        </svg>
+        <i></i>
+      </div>
+    </div>
+    
+    <div class="shelf">
+      {% if collection != blank and collection.products.size > 0 %}
+        {% for product in collection.products limit: products_to_show %}
+          <article class="card rv" style="transition-delay: {{ forloop.index | times: 0.09 }}s;">
+            <div class="shot">
+              {% if product.available == false %}
+                <span class="pill sold-out">Sold out</span>
+              {% elsif product.tags contains 'bestseller' or product.tags contains 'best seller' %}
+                <span class="pill">Best seller</span>
+              {% elsif product.tags contains 'new' %}
+                <span class="pill">New</span>
+              {% elsif forloop.index <= 2 %}
+                <span class="pill">Top rated</span>
+              {% endif %}
+              
+              {% if product.featured_image %}
+                <img 
+                  src="{{ product.featured_image | img_url: '400x' }}" 
+                  alt="{{ product.title | escape }}"
+                  loading="lazy"
+                  width="400"
+                  height="400"
+                >
+              {% else %}
+                <div class="no-image-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <path d="M21 15l-5-5L5 21"/>
+                  </svg>
+                </div>
+              {% endif %}
+            </div>
+            
+            <h4>{{ product.title }}</h4>
+            
+            <div class="rate">
+              <b>★ 4.8</b> · {{ product.metafields.reviews.count | default: 237 }} reviews
+            </div>
+            
+            <div class="pr">
+              <strong>{{ product.price | money }}</strong>
+              {% if product.compare_at_price > product.price %}
+                <s>{{ product.compare_at_price | money }}</s>
+                {% assign savings = product.compare_at_price | minus: product.price %}
+                {% assign percent = savings | times: 100 | divided_by: product.compare_at_price %}
+                <em>{{ percent }}% off</em>
+              {% endif %}
+            </div>
+            
+            {% if product.available %}
+              <button class="btn btn-ghost btn-sm" 
+                      onclick="addToCart('{{ product.variants.first.id }}', this)">
+                Add to cart
+              </button>
+            {% else %}
+              <button class="btn btn-ghost btn-sm" disabled>
+                Sold out
+              </button>
+            {% endif %}
+          </article>
+        {% endfor %}
+      {% else %}
+        {% comment %} Fallback to all products if no collection selected {% endcomment %}
+        {% for product in collections.all.products limit: products_to_show %}
+          <article class="card rv" style="transition-delay: {{ forloop.index | times: 0.09 }}s;">
+            <div class="shot">
+              {% if product.available == false %}
+                <span class="pill sold-out">Sold out</span>
+              {% elsif forloop.index <= 2 %}
+                <span class="pill">Best seller</span>
+              {% endif %}
+              
+              {% if product.featured_image %}
+                <img 
+                  src="{{ product.featured_image | img_url: '400x' }}" 
+                  alt="{{ product.title | escape }}"
+                  loading="lazy"
+                >
+              {% else %}
+                <div class="no-image-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <path d="M21 15l-5-5L5 21"/>
+                  </svg>
+                </div>
+              {% endif %}
+            </div>
+            
+            <h4>{{ product.title }}</h4>
+            
+            <div class="rate">
+              <b>★ 4.8</b> · 237 reviews
+            </div>
+            
+            <div class="pr">
+              <strong>{{ product.price | money }}</strong>
+              {% if product.compare_at_price > product.price %}
+                <s>{{ product.compare_at_price | money }}</s>
+                <em>33% off</em>
+              {% endif %}
+            </div>
+            
+            {% if product.available %}
+              <button class="btn btn-ghost btn-sm" 
+                      onclick="addToCart('{{ product.variants.first.id }}', this)">
+                Add to cart
+              </button>
+            {% else %}
+              <button class="btn btn-ghost btn-sm" disabled>
+                Sold out
+              </button>
+            {% endif %}
+          </article>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<script>
+  function addToCart(variantId, button) {
+    const originalText = button.textContent;
+    button.textContent = 'Adding...';
+    button.disabled = true;
+    
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        id: variantId,
+        quantity: 1
+      })
+    })
+    .then(response => response.json())
+    .then(data => {
+      button.textContent = 'Added ✓';
+      setTimeout(() => {
+        button.textContent = originalText;
+        button.disabled = false;
+      }, 2000);
+      
+      // Trigger cart drawer if available
+      if (window.theme && window.theme.cart) {
+        window.theme.cart.refresh();
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      button.textContent = 'Error';
+      setTimeout(() => {
+        button.textContent = originalText;
+        button.disabled = false;
+      }, 2000);
+    });
+  }
+  
+  // Reveal on scroll
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      rootMargin: '0px 0px -12% 0px',
+      threshold: 0.12
+    });
+    
+    document.querySelectorAll('.purelane-shop .rv').forEach(el => {
+      observer.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.purelane-shop .rv').forEach(el => {
+      el.classList.add('in');
+    });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Purelane Shop",
+  "class": "purelane-shop-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker Text",
+      "default": "Bestsellers"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Loved by 30,000 homes"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Select a collection to display products from. Leave empty to show all products."
+    },
+    {
+      "type": "range",
+      "id": "products_count",
+      "label": "Number of products",
+      "min": 4,
+      "max": 16,
+      "step": 4,
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane Shop"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,421 @@
+{% comment %}
+  Purelane Bundles Section - Pricing Tiers
+  3-tier bundle pricing display
+{% endcomment %}
+
+<style>
+  .purelane-bundles {
+    position: relative;
+    z-index: 2;
+    padding: 34px 0;
+  }
+  
+  .bundles-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 18px;
+  }
+  
+  .tiers {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: 1fr;
+  }
+  
+  @media (min-width: 760px) {
+    .tiers {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  
+  .tier {
+    padding: 24px 22px;
+    transition: 0.4s cubic-bezier(.2,.7,.2,1);
+    background: linear-gradient(158deg, rgba(236,230,247,.15), rgba(75,58,143,.20) 58%, rgba(23,16,43,.28));
+    backdrop-filter: blur(24px) saturate(150%);
+    border: 1px solid rgba(236,230,247,.22);
+    border-radius: 26px;
+    box-shadow: 0 26px 74px rgba(18,12,34,.44), inset 0 1px 0 rgba(255,255,255,.24);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .tier::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(115deg, rgba(255,255,255,.16), transparent 30%, transparent 72%, rgba(240,160,60,.07));
+  }
+  
+  .tier:hover {
+    transform: translateY(-5px);
+  }
+  
+  .tier.best {
+    border-color: rgba(240,160,60,.44);
+    box-shadow: 0 26px 74px rgba(18,12,34,.44), 0 0 0 1px rgba(240,160,60,.2), inset 0 1px 0 rgba(255,255,255,.24);
+  }
+  
+  .tier .tag {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 5px 11px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    background: rgba(240,160,60,.18);
+    border: 1px solid rgba(240,160,60,.34);
+    color: #f0a03c;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .tier .qty {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 52px;
+    line-height: 0.9;
+    color: #faf7fd;
+    letter-spacing: -0.03em;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .tier .qty small {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(236,230,247,.52);
+    display: block;
+    margin-top: 6px;
+  }
+  
+  .tier .price {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 27px;
+    color: #f0a03c;
+    margin: 16px 0 4px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .tier .price s {
+    font-size: 14px;
+    color: rgba(236,230,247,.52);
+    font-weight: 500;
+    margin-left: 8px;
+  }
+  
+  .tier ul {
+    list-style: none;
+    margin: 16px 0 20px;
+    display: grid;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .tier li {
+    display: flex;
+    gap: 9px;
+    font-size: 13px;
+    color: rgba(236,230,247,.74);
+  }
+  
+  .tier li svg {
+    width: 14px;
+    height: 14px;
+    color: #f0a03c;
+    flex: 0 0 auto;
+    margin-top: 4px;
+  }
+  
+  .tier .btn {
+    width: 100%;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+  
+  @media (max-width: 760px) {
+    .tier .qty {
+      font-size: 44px;
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .tier {
+      transition: none;
+    }
+  }
+</style>
+
+<section class="purelane-bundles" id="bundles" data-section-id="{{ section.id }}">
+  <div class="bundles-wrap">
+    {% if section.settings.show_header %}
+      <div class="panel-head rv">
+        {% if section.settings.kicker != blank %}
+          <span class="kicker">{{ section.settings.kicker }}</span>
+        {% endif %}
+        
+        {% if section.settings.heading != blank %}
+          <h2 class="d2" style="margin-top:12px">{{ section.settings.heading }}</h2>
+        {% endif %}
+        
+        <div class="shop-rule">
+          <i></i>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/>
+            <path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/>
+          </svg>
+          <i></i>
+        </div>
+        
+        {% if section.settings.description != blank %}
+          <p class="lede" style="margin:0 auto">{{ section.settings.description }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+    
+    <div class="tiers">
+      {% for block in section.blocks %}
+        {% if block.type == 'tier' %}
+          {% assign tier_price = block.settings.price %}
+          {% assign original_price = block.settings.original_price %}
+          {% assign savings = original_price | minus: tier_price %}
+          {% assign per_product = tier_price | divided_by: block.settings.product_count %}
+          
+          <article class="tier {% if block.settings.featured %}best{% endif %} rv" 
+                   style="transition-delay: {{ forloop.index | times: 0.09 }}s;"
+                   {{ block.shopify_attributes }}>
+            {% if block.settings.badge_text != blank %}
+              <span class="tag">{{ block.settings.badge_text }}</span>
+            {% endif %}
+            
+            <div class="qty">
+              {{ block.settings.product_count }}
+              <small>Products</small>
+            </div>
+            
+            <div class="price">
+              {{ tier_price | money }}
+              {% if original_price > tier_price %}
+                <s>{{ original_price | money }}</s>
+              {% endif %}
+            </div>
+            
+            <p class="body-s" style="font-size:12px;position:relative;z-index:1">
+              Flat {{ per_product | money }} per product
+            </p>
+            
+            <ul>
+              {% if block.settings.feature_1 != blank %}
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m5 13 4 4L19 7"/>
+                  </svg>
+                  {{ block.settings.feature_1 }}
+                </li>
+              {% endif %}
+              
+              {% if block.settings.feature_2 != blank %}
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m5 13 4 4L19 7"/>
+                  </svg>
+                  {{ block.settings.feature_2 }}
+                </li>
+              {% endif %}
+              
+              {% if block.settings.feature_3 != blank %}
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m5 13 4 4L19 7"/>
+                  </svg>
+                  {{ block.settings.feature_3 }}
+                </li>
+              {% endif %}
+            </ul>
+            
+            <a class="btn {% if block.settings.featured %}btn-primary{% else %}btn-ghost{% endif %}" 
+               href="{{ block.settings.link | default: '/collections/all' }}">
+              {{ block.settings.cta_text | default: "Build this box" }}
+              {% if block.settings.featured %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h13m-5-6 6 6-6 6"/>
+                </svg>
+              {% endif %}
+            </a>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<script>
+  // Reveal on scroll
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      rootMargin: '0px 0px -12% 0px',
+      threshold: 0.12
+    });
+    
+    document.querySelectorAll('[data-section-id="{{ section.id }}"] .rv').forEach(el => {
+      observer.observe(el);
+    });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Purelane Bundles",
+  "class": "purelane-bundles-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_header",
+      "label": "Show Section Header",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker Text",
+      "default": "Build your bundle"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "One box. Every room."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Mix and match across kitchen, laundry, home and skin. One flat price, no code needed, free shipping either way."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tier",
+      "name": "Bundle Tier",
+      "settings": [
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge Text",
+          "default": "Starter",
+          "info": "e.g. Starter, Most popular, Whole home"
+        },
+        {
+          "type": "range",
+          "id": "product_count",
+          "label": "Number of Products",
+          "min": 2,
+          "max": 10,
+          "step": 1,
+          "default": 3
+        },
+        {
+          "type": "number",
+          "id": "price",
+          "label": "Bundle Price (in cents)",
+          "default": 49900,
+          "info": "e.g. 49900 for ₹499"
+        },
+        {
+          "type": "number",
+          "id": "original_price",
+          "label": "Original Price (in cents)",
+          "default": 89700
+        },
+        {
+          "type": "text",
+          "id": "feature_1",
+          "label": "Feature 1",
+          "default": "Pick any three products"
+        },
+        {
+          "type": "text",
+          "id": "feature_2",
+          "label": "Feature 2",
+          "default": "Covers kitchen and laundry"
+        },
+        {
+          "type": "text",
+          "id": "feature_3",
+          "label": "Feature 3",
+          "default": "Free shipping across India"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "CTA Link"
+        },
+        {
+          "type": "text",
+          "id": "cta_text",
+          "label": "CTA Button Text",
+          "default": "Build this box"
+        },
+        {
+          "type": "checkbox",
+          "id": "featured",
+          "label": "Featured Tier (highlight)",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane Bundles",
+      "blocks": [
+        {
+          "type": "tier",
+          "settings": {
+            "badge_text": "Starter",
+            "product_count": 2,
+            "price": 34900,
+            "original_price": 59800
+          }
+        },
+        {
+          "type": "tier",
+          "settings": {
+            "badge_text": "Most popular",
+            "product_count": 3,
+            "price": 49900,
+            "original_price": 89700,
+            "featured": true
+          }
+        },
+        {
+          "type": "tier",
+          "settings": {
+            "badge_text": "Whole home",
+            "product_count": 5,
+            "price": 79900,
+            "original_price": 149500
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

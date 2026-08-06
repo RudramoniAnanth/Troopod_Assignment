@@ -1,0 +1,576 @@
+{% comment %}
+  Purelane Best-Selling Combos Section
+  Horizontal scrollable carousel of product bundles
+{% endcomment %}
+
+<style>
+  .purelane-combos {
+    position: relative;
+    z-index: 2;
+    padding: 34px 0;
+  }
+  
+  .combos-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 18px;
+  }
+  
+  .comborail {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    margin: 0 -18px;
+    padding: 4px 18px 14px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .comborail::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .combo {
+    flex: 0 0 302px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    transition: 0.4s cubic-bezier(.2,.7,.2,1);
+    background: linear-gradient(158deg, rgba(236,230,247,.15), rgba(75,58,143,.20) 58%, rgba(23,16,43,.28));
+    backdrop-filter: blur(24px) saturate(150%);
+    border: 1px solid rgba(236,230,247,.22);
+    border-radius: 26px;
+    box-shadow: 0 26px 74px rgba(18,12,34,.44), inset 0 1px 0 rgba(255,255,255,.24);
+    overflow: hidden;
+    position: relative;
+  }
+  
+  .combo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(115deg, rgba(255,255,255,.16), transparent 30%, transparent 72%, rgba(240,160,60,.07));
+  }
+  
+  .combo:hover {
+    transform: translateY(-5px);
+  }
+  
+  .combo.hero-combo {
+    border-color: rgba(240,160,60,.42);
+    box-shadow: 0 26px 74px rgba(18,12,34,.44), 0 0 0 1px rgba(240,160,60,.2), inset 0 1px 0 rgba(255,255,255,.24);
+  }
+  
+  .combo .tray {
+    padding: 14px 14px 13px;
+    border-bottom: 1px solid rgba(236,230,247,.13);
+    position: relative;
+    background: linear-gradient(162deg, rgba(236,230,247,.13), rgba(75,58,143,.10));
+  }
+  
+  .combo .save {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(3,30,28,.72);
+    border: 1px solid rgba(240,160,60,.34);
+    color: #f0a03c;
+    margin-bottom: 13px;
+  }
+  
+  .combo .flag {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-size: 8.6px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #c9761d, #5d8d1c);
+    color: #08211a;
+  }
+  
+  .stack {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+  }
+  
+  .stack .it {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+  }
+  
+  .stack .it .pimg {
+    height: 66px;
+    margin: 0 auto 8px;
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: contain;
+    filter: drop-shadow(0 8px 13px rgba(1,24,22,.5));
+  }
+  
+  .stack .it img {
+    height: 66px;
+    width: auto;
+    margin: 0 auto 8px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 13px rgba(1,24,22,.5));
+  }
+  
+  .stack .it .tile {
+    height: 66px;
+    width: 44px;
+    margin: 0 auto 8px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: rgba(236,230,247,.08);
+    border: 1px dashed rgba(236,230,247,.26);
+    color: #f0a03c;
+  }
+  
+  .stack .it .tile svg {
+    width: 17px;
+    height: 17px;
+  }
+  
+  .stack .it span {
+    display: block;
+    font-size: 8.6px;
+    line-height: 1.32;
+    color: rgba(236,230,247,.74);
+    font-weight: 600;
+  }
+  
+  .stack .plus {
+    flex: 0 0 9px;
+    color: #f0a03c;
+    font-weight: 800;
+    font-size: 12px;
+    padding-bottom: 30px;
+    text-align: center;
+  }
+  
+  .combo .body {
+    padding: 15px 16px 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .combo .body h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.005em;
+    line-height: 1.1;
+    color: #faf7fd;
+  }
+  
+  .combo .cnt {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(236,230,247,.52);
+    margin-top: 6px;
+  }
+  
+  .combo .inc {
+    font-size: 12.4px;
+    color: rgba(236,230,247,.74);
+    line-height: 1.55;
+    margin: 11px 0 14px;
+    flex: 1;
+  }
+  
+  .combo .prow {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  
+  .combo .prow strong {
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    color: #faf7fd;
+    letter-spacing: -0.02em;
+  }
+  
+  .combo .prow s {
+    font-size: 13px;
+    color: rgba(236,230,247,.52);
+  }
+  
+  .combo .prow em {
+    font-style: normal;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(240,160,60,.18);
+    border: 1px solid rgba(240,160,60,.36);
+    color: #f0a03c;
+  }
+  
+  .combo .fine {
+    font-size: 10.4px;
+    color: rgba(236,230,247,.52);
+    margin-bottom: 14px;
+  }
+  
+  .combo .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .swipecue {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(236,230,247,.52);
+    margin-top: 2px;
+  }
+  
+  .swipecue svg {
+    width: 14px;
+    height: 14px;
+    color: #f0a03c;
+  }
+  
+  .railnote {
+    text-align: center;
+    font-size: 12px;
+    color: rgba(236,230,247,.52);
+    margin-top: 14px;
+    max-width: 62ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  @media (max-width: 760px) {
+    .combo {
+      flex: 0 0 268px;
+    }
+    .stack .it img,
+    .stack .it .pimg {
+      height: 56px;
+    }
+    .stack .it .tile {
+      height: 56px;
+      width: 38px;
+    }
+    .comborail {
+      margin: 0 -14px;
+      padding: 4px 14px 12px;
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .combo {
+      transition: none;
+    }
+  }
+</style>
+
+<section class="purelane-combos" id="combos" data-section-id="{{ section.id }}">
+  <div class="combos-wrap">
+    <div class="panel-head rv">
+      {% if section.settings.kicker != blank %}
+        <span class="kicker">{{ section.settings.kicker }}</span>
+      {% endif %}
+      
+      {% if section.settings.heading != blank %}
+        <h2 class="d2" style="margin-top:12px">{{ section.settings.heading }}</h2>
+      {% endif %}
+      
+      <div class="shop-rule">
+        <i></i>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/>
+          <path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/>
+        </svg>
+        <i></i>
+      </div>
+      
+      {% if section.settings.description != blank %}
+        <p class="lede" style="margin:14px auto 0">{{ section.settings.description }}</p>
+      {% endif %}
+    </div>
+    
+    <div class="comborail rv">
+      {% for block in section.blocks %}
+        {% if block.type == 'combo' %}
+          {% assign product_1 = block.settings.product_1 %}
+          {% assign product_2 = block.settings.product_2 %}
+          {% assign product_3 = block.settings.product_3 %}
+          {% assign combo_price = block.settings.combo_price %}
+          {% assign original_price = block.settings.original_price %}
+          {% assign savings = original_price | minus: combo_price %}
+          
+          <article class="combo {% if block.settings.featured %}hero-combo{% endif %}" {{ block.shopify_attributes }}>
+            <div class="tray">
+              <span class="save">You save {{ savings | money }}</span>
+              {% if block.settings.featured %}
+                <span class="flag">{{ block.settings.badge_text | default: "Most popular" }}</span>
+              {% endif %}
+              
+              <div class="stack">
+                {% if product_1 != blank %}
+                  <span class="it">
+                    {% if product_1.featured_image %}
+                      <img src="{{ product_1.featured_image | img_url: '200x' }}" alt="{{ product_1.title }}">
+                    {% endif %}
+                    <span>{{ block.settings.product_1_desc | default: product_1.title }}</span>
+                  </span>
+                  <span class="plus" aria-hidden="true">+</span>
+                {% endif %}
+                
+                {% if product_2 != blank %}
+                  <span class="it">
+                    {% if product_2.featured_image %}
+                      <img src="{{ product_2.featured_image | img_url: '200x' }}" alt="{{ product_2.title }}">
+                    {% else %}
+                      <span class="tile">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                          <path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/>
+                          <path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/>
+                        </svg>
+                      </span>
+                    {% endif %}
+                    <span>{{ block.settings.product_2_desc | default: product_2.title }}</span>
+                  </span>
+                {% endif %}
+                
+                {% if product_3 != blank %}
+                  <span class="plus" aria-hidden="true">+</span>
+                  <span class="it">
+                    {% if product_3.featured_image %}
+                      <img src="{{ product_3.featured_image | img_url: '200x' }}" alt="{{ product_3.title }}">
+                    {% endif %}
+                    <span>{{ block.settings.product_3_desc | default: product_3.title }}</span>
+                  </span>
+                {% endif %}
+              </div>
+            </div>
+            
+            <div class="body">
+              <h3>{{ block.settings.title }}</h3>
+              <div class="cnt">{{ block.settings.product_count }} products</div>
+              <p class="inc">{{ block.settings.description }}</p>
+              
+              <div class="prow">
+                <strong>{{ combo_price | money }}</strong>
+                <s>{{ original_price | money }}</s>
+                <em>Save {{ savings | money }}</em>
+              </div>
+              
+              <div class="fine">Inclusive of all taxes · COD available</div>
+              
+              <a class="btn {% if block.settings.featured %}btn-primary{% else %}btn-ghost{% endif %}" 
+                 href="{{ block.settings.link | default: '/cart' }}">
+                Shop bundle
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h13m-5-6 6 6-6 6"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+    
+    <div class="swipecue" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h13m-5-6 6 6-6 6"/>
+      </svg>
+      Swipe for more combos
+    </div>
+    
+    {% if section.settings.note != blank %}
+      <p class="railnote">{{ section.settings.note }}</p>
+    {% endif %}
+  </div>
+</section>
+
+<script>
+  // Reveal on scroll
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      rootMargin: '0px 0px -12% 0px',
+      threshold: 0.12
+    });
+    
+    document.querySelectorAll('[data-section-id="{{ section.id }}"] .rv').forEach(el => {
+      observer.observe(el);
+    });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Purelane Combos",
+  "class": "purelane-combos-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker Text",
+      "default": "Pre-built to save you money"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Best selling combos"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Swipe through the boxes people order most. Each one is already priced below buying the same products on their own."
+    },
+    {
+      "type": "richtext",
+      "id": "note",
+      "label": "Bottom Note",
+      "default": "<p>Tapping \"Shop bundle\" opens the bundle picker with these products already added. You can still swap anything before you pay.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "combo",
+      "name": "Combo Bundle",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Bundle Title",
+          "default": "Kitchen essentials"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Includes: Foaming Kitchen Cleaner, Dishwash Gel & Tap Cleaner. Everything for a sparkling kitchen."
+        },
+        {
+          "type": "text",
+          "id": "product_count",
+          "label": "Product Count",
+          "default": "3"
+        },
+        {
+          "type": "product",
+          "id": "product_1",
+          "label": "Product 1"
+        },
+        {
+          "type": "text",
+          "id": "product_1_desc",
+          "label": "Product 1 Short Description",
+          "default": "Cuts grease instantly"
+        },
+        {
+          "type": "product",
+          "id": "product_2",
+          "label": "Product 2"
+        },
+        {
+          "type": "text",
+          "id": "product_2_desc",
+          "label": "Product 2 Short Description"
+        },
+        {
+          "type": "product",
+          "id": "product_3",
+          "label": "Product 3"
+        },
+        {
+          "type": "text",
+          "id": "product_3_desc",
+          "label": "Product 3 Short Description"
+        },
+        {
+          "type": "number",
+          "id": "combo_price",
+          "label": "Bundle Price (in cents)",
+          "default": 49900
+        },
+        {
+          "type": "number",
+          "id": "original_price",
+          "label": "Original Price (in cents)",
+          "default": 89700
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Bundle Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "featured",
+          "label": "Featured Bundle (highlight)",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge Text (if featured)",
+          "default": "Most popular"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane Combos",
+      "blocks": [
+        {
+          "type": "combo"
+        },
+        {
+          "type": "combo"
+        },
+        {
+          "type": "combo"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
