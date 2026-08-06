@@ -1,0 +1,152 @@
+{% comment %}
+  Purelane Water Background
+  Fixed animated water layers with scene transitions
+  This section provides the immersive water cinematics background for the entire page
+{% endcomment %}
+
+<div class="scenes" id="scenes" data-d="1">
+  <div class="scene s1 on"></div>
+  <div class="scene s2"></div>
+  <div class="scene s3"></div>
+  <div class="scene s4"></div>
+
+  <div class="water" id="water">
+    <div class="wl wl-a">
+      <svg class="sv" viewBox="0 0 1800 1100" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="cg" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#eafff4" stop-opacity="0"/>
+            <stop offset=".18" stop-color="#f2fff8" stop-opacity=".95"/>
+            <stop offset=".5" stop-color="#ffffff" stop-opacity="1"/>
+            <stop offset=".82" stop-color="#e6fbef" stop-opacity=".9"/>
+            <stop offset="1" stop-color="#eafff4" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="wf" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.0022 0.019" numOctaves="3" seed="21" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="72" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+        <g filter="url(#wf)">
+          <path d="M262 230 Q372 261 482 238 Q592 247 702 250 Q812 210 923 235 Q1033 201 1143 213 Q1253 232 1363 215 Q1473 261 1583 238 Q1694 248 1804 250 Q1914 211 2024 236 Q2134 201 2244 214" stroke="url(#cg)" stroke-width="1.7" fill="none" opacity="0.45" stroke-linecap="round"/>
+          <path d="M137 256 Q307 242 477 258 Q646 238 816 245 Q985 259 1155 247 Q1324 277 1494 262 Q1664 267 1833 269 Q2003 243 2172 259 Q2342 237 2512 245" stroke="url(#cg)" stroke-width="5.1" fill="none" opacity="0.23" stroke-linecap="round"/>
+          <path d="M389 715 Q514 756 639 725 Q763 738 888 742 Q1013 688 1138 721 Q1262 674 1387 692 Q1512 716 1636 694 Q1761 756 1886 724 Q2010 739 2135 742 Q2260 689 2385 722" stroke="url(#cg)" stroke-width="5.7" fill="none" opacity="0.37" stroke-linecap="round"/>
+          <path d="M140 308 Q297 310 454 302 Q611 321 769 312 Q926 314 1083 316 Q1240 298 1397 309 Q1555 295 1712 300 Q1869 309 2026 301 Q2184 321 2341 311" stroke="url(#cg)" stroke-width="5.5" fill="none" opacity="0.47" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+    
+    <div class="wl wl-b">
+      <svg class="sv" viewBox="0 0 1800 1100" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="cg2" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#eafff4" stop-opacity="0"/>
+            <stop offset=".18" stop-color="#f2fff8" stop-opacity=".95"/>
+            <stop offset=".5" stop-color="#ffffff" stop-opacity="1"/>
+            <stop offset=".82" stop-color="#e6fbef" stop-opacity=".9"/>
+            <stop offset="1" stop-color="#eafff4" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="wf2" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.005 0.031" numOctaves="2" seed="47" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="46" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+        <g filter="url(#wf2)">
+          <path d="M355 217 Q442 234 529 234 Q616 202 703 222 Q790 190 877 203 Q964 215 1051 202 Q1138 242 1225 221 Q1312 235 1399 234 Q1486 202 1573 223" stroke="url(#cg2)" stroke-width="3.4" fill="none" opacity="0.17" stroke-linecap="round"/>
+          <path d="M160 723 Q278 720 396 713 Q514 738 633 725 Q751 735 869 734 Q987 715 1105 728 Q1223 706 1341 715 Q1459 720 1577 713" stroke="url(#cg2)" stroke-width="1.1" fill="none" opacity="0.17" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+    
+    <div class="wl wl-c">
+      <svg class="sv" viewBox="0 0 1800 1100" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="cg3" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+            <stop offset=".5" stop-color="#ffffff" stop-opacity="0.6"/>
+            <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <line x1="900" y1="0" x2="900" y2="1100" stroke="url(#cg3)" stroke-width="140" opacity="0.3"/>
+        <line x1="400" y1="0" x2="400" y2="1100" stroke="url(#cg3)" stroke-width="90" opacity="0.2"/>
+        <line x1="1400" y1="0" x2="1400" y2="1100" stroke="url(#cg3)" stroke-width="100" opacity="0.2"/>
+      </svg>
+    </div>
+    
+    <div class="wl wl-s">
+      <svg class="sv" viewBox="0 0 1800 1100" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="surf" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff" stop-opacity="0.8"/>
+            <stop offset="0.3" stop-color="#ffffff" stop-opacity="0.4"/>
+            <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="900" cy="120" rx="800" ry="40" fill="url(#surf)" opacity="0.7"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="vig"></div>
+  
+  <div class="bub" aria-hidden="true">
+    <span style="--x:8%;--s:18px;--dur:22s;--dly:0s;--drift:20px"></span>
+    <span style="--x:24%;--s:14px;--dur:26s;--dly:3s;--drift:-15px"></span>
+    <span style="--x:42%;--s:22px;--dur:20s;--dly:6s;--drift:25px"></span>
+    <span style="--x:58%;--s:16px;--dur:24s;--dly:2s;--drift:-18px"></span>
+    <span style="--x:74%;--s:20px;--dur:23s;--dly:5s;--drift:22px"></span>
+    <span style="--x:88%;--s:15px;--dur:25s;--dly:1s;--drift:-20px"></span>
+  </div>
+</div>
+
+<script>
+(function() {
+  const scenes = document.getElementById('scenes');
+  if (!scenes) return;
+  
+  let currentDepth = 1;
+  let ticking = false;
+  
+  function updateDepth() {
+    const scrollY = window.scrollY || window.pageYOffset;
+    const viewportHeight = window.innerHeight;
+    const docHeight = document.documentElement.scrollHeight;
+    const scrollPercent = scrollY / (docHeight - viewportHeight);
+    
+    let newDepth;
+    if (scrollPercent < 0.25) newDepth = 1;
+    else if (scrollPercent < 0.5) newDepth = 2;
+    else if (scrollPercent < 0.75) newDepth = 3;
+    else newDepth = 4;
+    
+    if (newDepth !== currentDepth) {
+      currentDepth = newDepth;
+      scenes.setAttribute('data-d', currentDepth);
+      
+      const sceneElements = scenes.querySelectorAll('.scene');
+      sceneElements.forEach((scene, i) => {
+        scene.classList.toggle('on', i === currentDepth - 1);
+      });
+    }
+    
+    ticking = false;
+  }
+  
+  function requestTick() {
+    if (!ticking) {
+      window.requestAnimationFrame(updateDepth);
+      ticking = true;
+    }
+  }
+  
+  window.addEventListener('scroll', requestTick, { passive: true });
+  updateDepth();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Purelane Water Background",
+  "class": "purelane-water-background",
+  "settings": []
+}
+{% endschema %}

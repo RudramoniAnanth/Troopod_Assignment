@@ -1,6 +1,10 @@
 {
   "name": "Purelane Homepage",
   "sections": {
+    "purelane-water-background": {
+      "type": "purelane-water-background",
+      "settings": {}
+    },
     "purelane-hero": {
       "type": "purelane-hero",
       "settings": {
@@ -222,6 +226,7 @@
     }
   },
   "order": [
+    "purelane-water-background",
     "purelane-hero",
     "purelane-shop",
     "purelane-combos",
